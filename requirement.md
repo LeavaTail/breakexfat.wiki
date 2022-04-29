@@ -12,3 +12,13 @@ The utilities to break exFAT filesystem image that is given by argument.
 ## Non-function Requirement
 
 * User need to input 'Y' before break image
+
+## Broken image
+
+Summarize broken image based on [exFAT file system sprcification](https://docs.microsoft.com/en-us/windows/win32/fileio/exfat-specification)
+
+### Main and Backup Boot Sector Structure
+
+| SNo | Field | Value | Remarks |
+|----:|:------|------:|:--------|
+|   1 |JumpBoot| Any (except `EBh` `76h` `90h`) |
