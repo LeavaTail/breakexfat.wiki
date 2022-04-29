@@ -22,3 +22,6 @@ Summarize broken image based on [exFAT file system sprcification](https://docs.m
 | SNo | Field | Value | Remarks |
 |----:|:------|------:|:--------|
 |   1 |JumpBoot| Any (except `EBh` `76h` `90h`) |
+|   2 |FileSystemName| Any (except `EXFAT   `) |
+|   3 |MustBeZero| Any (except all zero) |
+|   4 |PartitionOffset| Wrong madia-relative offset of the partition |
