@@ -35,3 +35,8 @@ Summarize broken image based on [exFAT file system sprcification](https://docs.m
 |  12 |ClusterHeapOffset| more than `pow(2, 32 - 1)` |
 |  13 |ClusterHeapOffset| more than `VolumeLength - (ClustCount * pow(2, SectorsPerClusterShift))` |
 |  14 |ClusterCount| more than `(VolumeLength - ClusterHeapOffset) / pow(2, SectorPerClusterShift)` | rounded down to the nearest integer |
+|  15 |ClusterCount| more than `pow(2, 32) - 11` |
+|  16 |FirstClusterOfRootDirectory| less than `2` |
+|  17 |FirstClusterOfRootDirectory| more than `ClusterCount + 1` |
+
+
