@@ -20,7 +20,7 @@ Summarize broken image based on [exFAT file system sprcification](https://docs.m
 ### Main and Backup Boot Sector Structure
 
 | SNo | Field | Value | Remarks |
-|----:|:------|------:|:--------|
+|----:|:------|:------|:--------|
 |   1 |JumpBoot| Any (except `EBh` `76h` `90h`) |
 |   2 |FileSystemName| Any (except `EXFAT   `) |
 |   3 |MustBeZero| Any (except all zero) |
@@ -31,3 +31,6 @@ Summarize broken image based on [exFAT file system sprcification](https://docs.m
 |   8 |FatOffset| more than `ClusterHeapOffset - (FatLength * NumberOfFats)` |
 |   9 |FatLength| less than `(ClusterCound + 2) * 2 / pow(2, BytePerSectorShift)` |
 |  10 |FatLength| more than `(ClusterHeapOffset - FatOffset)` |
+|  11 |ClusterHeapOffset| less than `(FatOffset + FatLength * NumberOfFats)` |
+|  12 |ClusterHeapOffset| more than `pow(2, 32 - 1)` |
+|  13 |ClusterHeapOffset| more than `VolumeLength - (ClustCount * pow(2, SectorsPerClusterShift))` |
