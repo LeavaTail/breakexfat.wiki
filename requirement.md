@@ -25,3 +25,9 @@ Summarize broken image based on [exFAT file system sprcification](https://docs.m
 |   2 |FileSystemName| Any (except `EXFAT   `) |
 |   3 |MustBeZero| Any (except all zero) |
 |   4 |PartitionOffset| Wrong madia-relative offset of the partition |
+|   5 |VolumeLength| less than `pow(2, 20)/pow(2, BytePerSectorShift)` |
+|   6 |VolumeLength| more than `pow(2, 64) - 1` |
+|   7 |FatOffset| less than `24` |
+|   8 |FatOffset| more than `ClusterHeapOffset - (FatLength * NumberOfFats)` |
+|   9 |FatLength| less than `(ClusterCound + 2) * 2 / pow(2, BytePerSectorShift)` |
+|  10 |FatLength| more than `(ClusterHeapOffset - FatOffset)` |
